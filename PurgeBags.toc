@@ -1,0 +1,9 @@
+## Interface: 20504
+## Title: PurgeBags
+## Notes: Automatically removes items from inventory based on a custom list
+## Author: YourName
+## Version: 1.0.0
+## SavedVariables: PurgeBagsDB
+
+PurgeBags.xml
+PurgeBags.lua
