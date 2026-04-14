@@ -59,8 +59,8 @@ end
 -- Показать справку
 function PurgeBags_ShowHelp()
     PurgeBags_Print("PurgeBags Commands:")
-    PurgeBags_Print("/pb add <name> - Add item to purge list")
-    PurgeBags_Print("/pb rem <name> - Remove item from list")
+    PurgeBags_Print("/pb add <link> - Add item to purge list")
+    PurgeBags_Print("/pb rem <index> - Remove item from list")
     PurgeBags_Print("/pb list - Show current list")
     PurgeBags_Print("/pb toggle - Enable/disable addon")
     PurgeBags_Print("/pb purge - Scan and purge items now")
@@ -79,16 +79,9 @@ end
 
 -- Обработка ItemLink
 function PurgeBags_ProcessItemLink(iLink)
-    PurgeBags_Print(iLink)
-
-    -- Извлекаем ссылку на предмет из сообщения
-    --local itemLink = string.match(iLink, "|H(item:%d:%d:%d:%d)|h%[.-%]|h")
-    --PurgeBags_Print(itemLink)
-    --if not itemLink then return end
-    --PurgeBags_Print("passed")
-
     -- Получаем информацию о предмете
     local itemName = GetItemInfo(iLink)
+
     if not itemName then
         PurgeBags_Print("Item information not available yet. Please try again.")
         return
@@ -100,16 +93,19 @@ function PurgeBags_ProcessItemLink(iLink)
 end
 
 -- Удалить предмет из списка
-function PurgeBags_RemoveFromList(itemName)
-    for i = #PurgeBagsDB.itemsToPurge, 1, -1 do
-        if PurgeBagsDB.itemsToPurge[i]:lower() == itemName:lower() then
-            table.remove(PurgeBagsDB.itemsToPurge, i)
-            PurgeBags_Print("Removed '" .. itemName .. "' from purge list.")
-            return
-        end
+function PurgeBags_RemoveFromList(itemIndex)
+    local idx = tonumber(itemIndex)
+
+    if (not idx) then
+        PurgeBags_Print("Invalid number " .. itemIndex)
     end
 
-    PurgeBags_Print("Item '" .. itemName .. "' not found in list.")
+    if (idx > #PurgeBagsDB.itemsToPurge) then
+        PurgeBags_Print("Invalid item index " .. idx)
+    end
+
+    PurgeBags_Print("Removed '" .. PurgeBagsDB.itemsToPurge[idx] .. "' from purge list.")
+    table.remove(PurgeBagsDB.itemsToPurge, idx)
 end
 
 function PurgeBags_FindNext()
