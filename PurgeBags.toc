@@ -1,4 +1,4 @@
-## Interface: 20504
+## Interface: 16001
 ## Title: PurgeBags
 ## Notes: Automatically removes items from inventory based on a custom list
 ## Author: YourName

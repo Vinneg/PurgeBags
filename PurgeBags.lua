@@ -1,9 +1,3 @@
-local frame = CreateFrame("Button", "DelItem")
-frame:SetScript("OnClick", function()
-    DeleteCursorItem()
-    ClearCursor()
-end)
-
 -- Глобальная таблица для хранения настроек
 PurgeBagsDB = PurgeBagsDB or {
     itemsToPurge = {},
@@ -109,7 +103,7 @@ function PurgeBags_RemoveFromList(itemIndex)
 end
 
 function PurgeBags_FindNext()
-    for bag = 0, 4 do
+    for bag = 0, 5 do
         local numSlots = C_Container.GetContainerNumSlots(bag)
 
         if numSlots > 0 then
@@ -117,7 +111,7 @@ function PurgeBags_FindNext()
                 local itemLink = C_Container.GetContainerItemLink(bag, slot)
 
                 if itemLink then
-                    local itemName = GetItemInfo(itemLink)
+                    local itemName = C_Item.GetItemInfo(itemLink)
 
                     if itemName then
                         for _, purgeItem in ipairs(PurgeBagsDB.itemsToPurge) do
@@ -139,12 +133,9 @@ function PurgeBags_ScanAndPurge()
         return
     end
 
-    local actionButton = _G["DelItem"]
-
     local bag, slot = PurgeBags_FindNext()
     if (bag and slot) then
         C_Container.PickupContainerItem(bag, slot)
-
-        actionButton:Click()
+        DeleteCursorItem()
     end
 end
